@@ -91,22 +91,35 @@ class SparkBubbleApp {
         e.preventDefault();
         
         const formData = new FormData(this.contactForm);
+        const name = formData.get('name');
         const email = formData.get('email');
+        const company = formData.get('company');
+        const message = formData.get('message');
         
-        // Basic email validation
+        // Form validation
+        if (!name || name.trim().length < 2) {
+            this.showFormMessage('Please enter your name (at least 2 characters).', 'error');
+            return;
+        }
+        
         if (!this.validateEmail(email)) {
             this.showFormMessage('Please enter a valid email address.', 'error');
             return;
         }
+        
+        if (message && message.trim().length > 0 && message.trim().length < 10) {
+            this.showFormMessage('Please provide more details about your project (at least 10 characters).', 'error');
+            return;
+        }
 
         // Simulate form submission
-        this.showFormMessage('Submitting...', 'loading');
+        this.showFormMessage('Sending your message...', 'loading');
         
         // In a real application, you would send this to your server
         setTimeout(() => {
-            this.showFormMessage('Thank you! We\'ll be in touch soon.', 'success');
+            this.showFormMessage(`Thank you${name ? ', ' + name : ''}! We'll be in touch within 24 hours.`, 'success');
             this.contactForm.reset();
-        }, 1000);
+        }, 1500);
     }
 
     validateEmail(email) {
