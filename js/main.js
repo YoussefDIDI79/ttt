@@ -215,7 +215,8 @@ class SparkBubbleApp {
     }
 
     initFAQ() {
-        const faqQuestions = document.querySelectorAll('.faq-question');
+        // Handle both old and new FAQ styles
+        const faqQuestions = document.querySelectorAll('.faq-question, .faq-question-modern');
         
         faqQuestions.forEach(question => {
             question.addEventListener('click', () => {
@@ -235,6 +236,100 @@ class SparkBubbleApp {
                 answer.classList.toggle('active', !isExpanded);
             });
         });
+        
+        // Initialize contact forms
+        this.initContactForms();
+    }
+    
+    initContactForms() {
+        // Quick contact form
+        const quickForm = document.getElementById('quickForm');
+        if (quickForm) {
+            quickForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = quickForm.querySelector('input[type="email"]').value;
+                
+                if (this.validateEmail(email)) {
+                    this.showQuickFormFeedback('Thanks! We\'ll reach out within 24 hours.', 'success');
+                    quickForm.reset();
+                } else {
+                    this.showQuickFormFeedback('Please enter a valid email address.', 'error');
+                }
+            });
+        }
+        
+        // Detailed contact form
+        const detailedForm = document.getElementById('detailedContactForm');
+        if (detailedForm) {
+            detailedForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                this.handleDetailedFormSubmit(detailedForm);
+            });
+        }
+    }
+    
+    showQuickFormFeedback(message, type) {
+        // Create or update feedback element
+        let feedback = document.querySelector('.quick-form-feedback');
+        if (!feedback) {
+            feedback = document.createElement('div');
+            feedback.className = 'quick-form-feedback';
+            const quickForm = document.getElementById('quickForm');
+            quickForm.parentNode.insertBefore(feedback, quickForm.nextSibling);
+        }
+        
+        feedback.textContent = message;
+        feedback.className = `quick-form-feedback ${type}`;
+        feedback.style.opacity = '1';
+        
+        setTimeout(() => {
+            feedback.style.opacity = '0';
+        }, 3000);
+    }
+    
+    handleDetailedFormSubmit(form) {
+        const formData = new FormData(form);
+        const data = {
+            name: formData.get('fullName'),
+            email: formData.get('email'),
+            company: formData.get('company'),
+            budget: formData.get('budget'),
+            projectType: formData.getAll('projectType'),
+            details: formData.get('projectDetails')
+        };
+        
+        // Validation
+        if (!data.name || data.name.trim().length < 2) {
+            this.showDetailedFormMessage('Please enter your full name.', 'error');
+            return;
+        }
+        
+        if (!this.validateEmail(data.email)) {
+            this.showDetailedFormMessage('Please enter a valid email address.', 'error');
+            return;
+        }
+        
+        if (!data.details || data.details.trim().length < 20) {
+            this.showDetailedFormMessage('Please provide more details about your project (at least 20 characters).', 'error');
+            return;
+        }
+        
+        // Simulate form submission
+        this.showDetailedFormMessage('Sending your project details...', 'loading');
+        
+        setTimeout(() => {
+            this.showDetailedFormMessage(`Thank you, ${data.name}! We\'ll review your project details and get back to you within 24 hours with a detailed proposal.`, 'success');
+            form.reset();
+        }, 2000);
+    }
+    
+    showDetailedFormMessage(message, type) {
+        const messageEl = document.getElementById('detailedFormMessage');
+        if (messageEl) {
+            messageEl.textContent = message;
+            messageEl.className = `form-message ${type}`;
+            messageEl.style.opacity = '1';
+        }
     }
     
     // Utility method for debouncing

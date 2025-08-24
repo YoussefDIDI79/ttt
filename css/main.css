@@ -1,17 +1,25 @@
 /* CSS Custom Properties */
 :root {
-    /* Colors */
+    /* Colors - Professional Palette Inspired by Top Global Companies */
     --color-primary-white: #ffffff;
     --color-pure-black: #000000;
     --color-soft-gray: #f5f5f7;
     --color-medium-gray: #86868b;
     --color-light-gray: #d2d2d7;
-    --color-blue-accent: #007aff;
-    --color-success-green: #34c759;
-    --color-purple-accent: #5856d6;
-    --color-orange-accent: #ff9500;
     --color-dark-gray: #1d1d1f;
     --color-ultra-light-gray: #fbfbfd;
+    
+    /* Primary Brand Colors - Inspired by Spotify & Modern Tech */
+    --color-primary-accent: #1db954; /* Spotify Green */
+    --color-secondary-accent: #6366f1; /* Modern Indigo */
+    --color-tertiary-accent: #f59e0b; /* Warm Amber */
+    --color-success-green: #10b981;
+    --color-error-red: #ef4444;
+    
+    /* Legacy Support */
+    --color-blue-accent: var(--color-primary-accent);
+    --color-purple-accent: var(--color-secondary-accent);
+    --color-orange-accent: var(--color-tertiary-accent);
 
     /* Typography */
     --font-primary: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', sans-serif;
@@ -132,27 +140,29 @@ p {
     left: 0;
     right: 0;
     height: 2px;
-    background: var(--color-blue-accent);
+    background: var(--color-primary-accent);
 }
 
 /* Buttons */
 .btn-primary {
-    background: var(--color-blue-accent);
+    background: var(--color-primary-accent);
     color: var(--color-primary-white);
     border: none;
     padding: 12px 24px;
-    border-radius: 8px;
-    font-weight: 500;
+    border-radius: 12px;
+    font-weight: 600;
     text-decoration: none;
     display: inline-block;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     font-size: 1rem;
+    box-shadow: 0 4px 16px rgba(29, 185, 84, 0.2);
 }
 
 .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+    background: #1ed760;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(29, 185, 84, 0.4);
 }
 
 .btn-large {
@@ -162,23 +172,23 @@ p {
 
 .btn-secondary {
     background: transparent;
-    color: var(--color-blue-accent);
-    border: 2px solid var(--color-blue-accent);
+    color: var(--color-primary-accent);
+    border: 2px solid var(--color-primary-accent);
     padding: 12px 24px;
-    border-radius: 8px;
-    font-weight: 500;
+    border-radius: 12px;
+    font-weight: 600;
     text-decoration: none;
     display: inline-block;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     font-size: 1rem;
 }
 
 .btn-secondary:hover {
-    background: var(--color-blue-accent);
+    background: var(--color-primary-accent);
     color: var(--color-primary-white);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(29, 185, 84, 0.3);
 }
 
 .nav-cta {
@@ -339,7 +349,7 @@ p {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--color-blue-accent), var(--color-purple-accent));
+    background: linear-gradient(135deg, var(--color-primary-accent), var(--color-secondary-accent));
     border-radius: 16px;
     color: white;
 }
@@ -412,7 +422,7 @@ p {
 .project-category {
     display: inline-block;
     padding: 4px 12px;
-    background: var(--color-blue-accent);
+    background: var(--color-primary-accent);
     color: white;
     font-size: 0.75rem;
     font-weight: 600;
@@ -434,7 +444,7 @@ p {
 }
 
 .project-link {
-    color: var(--color-blue-accent);
+    color: var(--color-primary-accent);
     font-weight: 600;
     text-decoration: none;
     display: inline-flex;
@@ -525,7 +535,7 @@ p {
 .testimonial-content p::before {
     content: '"';
     font-size: 3rem;
-    color: var(--color-blue-accent);
+    color: var(--color-primary-accent);
     line-height: 0;
     display: block;
     margin-bottom: var(--space-sm);
@@ -569,7 +579,7 @@ p {
 .stat-number {
     font-size: clamp(2.5rem, 4vw, 4rem);
     font-weight: 700;
-    color: var(--color-blue-accent);
+    color: var(--color-primary-accent);
     display: block;
     line-height: 1;
 }
@@ -577,7 +587,7 @@ p {
 .stat-unit {
     display: inline;
     font-size: 1.5rem;
-    color: var(--color-blue-accent);
+    color: var(--color-primary-accent);
 }
 
 .stat-label {
@@ -635,7 +645,7 @@ p {
 
 .skill-percentage {
     font-weight: 700;
-    color: var(--color-blue-accent);
+    color: var(--color-primary-accent);
     font-size: 1.125rem;
 }
 
@@ -648,7 +658,7 @@ p {
 
 .skill-progress {
     height: 100%;
-    background: linear-gradient(90deg, var(--color-blue-accent), var(--color-purple-accent));
+    background: linear-gradient(90deg, var(--color-primary-accent), var(--color-secondary-accent));
     border-radius: 4px;
     width: 0%;
     transition: width 1.5s ease;
@@ -678,7 +688,7 @@ p {
 .award-item:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-    border-color: var(--color-blue-accent);
+    border-color: var(--color-primary-accent);
 }
 
 .award-icon {
@@ -688,7 +698,7 @@ p {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--color-orange-accent), var(--color-blue-accent));
+    background: linear-gradient(135deg, var(--color-tertiary-accent), var(--color-primary-accent));
     border-radius: 16px;
     color: white;
 }
@@ -745,7 +755,7 @@ p {
 
 .faq-icon {
     transition: transform 0.3s ease;
-    color: var(--color-blue-accent);
+    color: var(--color-primary-accent);
 }
 
 .faq-question[aria-expanded="true"] .faq-icon {
@@ -771,7 +781,7 @@ p {
 /* Final CTA Section */
 .final-cta {
     padding: var(--space-3xl) 0;
-    background: linear-gradient(135deg, var(--color-blue-accent), var(--color-purple-accent));
+    background: linear-gradient(135deg, var(--color-primary-accent), var(--color-secondary-accent));
     color: white;
     text-align: center;
 }
@@ -801,7 +811,7 @@ p {
 
 .cta-buttons .btn-primary {
     background: white;
-    color: var(--color-blue-accent);
+    color: var(--color-primary-accent);
 }
 
 .cta-buttons .btn-primary:hover {
@@ -816,7 +826,7 @@ p {
 
 .cta-buttons .btn-secondary:hover {
     background: white;
-    color: var(--color-blue-accent);
+    color: var(--color-primary-accent);
 }
 
 /* Social Proof */
@@ -915,7 +925,7 @@ p {
 }
 
 .skill-tag:hover {
-    background: var(--color-blue-accent);
+    background: var(--color-primary-accent);
     color: white;
     transform: translateY(-1px);
 }
@@ -1019,7 +1029,7 @@ p {
 .project-category {
     display: inline-block;
     padding: 4px 12px;
-    background: linear-gradient(135deg, var(--color-blue-accent), var(--color-purple-accent));
+    background: linear-gradient(135deg, var(--color-primary-accent), var(--color-secondary-accent));
     color: white;
     font-size: 0.75rem;
     font-weight: 600;
@@ -1062,7 +1072,7 @@ p {
     font-size: 0.75rem;
     color: var(--color-success-green);
     font-weight: 600;
-    background: rgba(52, 199, 89, 0.1);
+    background: rgba(16, 185, 129, 0.1);
     padding: 4px 8px;
     border-radius: 12px;
 }
@@ -1132,7 +1142,7 @@ p {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, var(--color-blue-accent), var(--color-purple-accent));
+    background: linear-gradient(135deg, var(--color-primary-accent), var(--color-secondary-accent));
     opacity: 0;
     transition: opacity 0.3s ease;
     border-radius: 50%;
@@ -1169,7 +1179,7 @@ p {
 }
 
 .member-role {
-    color: var(--color-blue-accent);
+    color: var(--color-primary-accent);
     font-weight: 600;
     margin-bottom: var(--space-sm);
 }
@@ -1223,7 +1233,7 @@ p {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--color-blue-accent), var(--color-purple-accent));
+    background: linear-gradient(135deg, var(--color-primary-accent), var(--color-secondary-accent));
     border-radius: 16px;
     color: white;
 }
@@ -1266,10 +1276,10 @@ p {
 
 .form-input:focus,
 .form-textarea:focus {
-    border-color: var(--color-blue-accent);
+    border-color: var(--color-primary-accent);
     outline: none;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.15);
+    box-shadow: 0 4px 12px rgba(29, 185, 84, 0.15);
 }
 
 .form-input.error,
@@ -1298,7 +1308,7 @@ p {
 
 .form-message.success {
     color: var(--color-success-green);
-    background: rgba(52, 199, 89, 0.1);
+    background: rgba(16, 185, 129, 0.1);
     opacity: 1;
 }
 
@@ -1331,7 +1341,7 @@ p {
 }
 
 .info-item a {
-    color: var(--color-blue-accent);
+    color: var(--color-primary-accent);
     text-decoration: none;
     font-weight: 500;
 }
@@ -1395,7 +1405,7 @@ p {
 }
 
 .social-link:hover {
-    background: var(--color-blue-accent);
+    background: var(--color-primary-accent);
     transform: translateY(-2px);
 }
 
@@ -1428,7 +1438,7 @@ p {
 }
 
 .footer-column a:hover {
-    color: var(--color-blue-accent);
+    color: var(--color-primary-accent);
 }
 
 .footer-bottom {
@@ -1457,7 +1467,7 @@ p {
 }
 
 .footer-legal a:hover {
-    color: var(--color-blue-accent);
+    color: var(--color-primary-accent);
 }
 
 /* Main Content */
