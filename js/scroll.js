@@ -231,6 +231,27 @@ class AdvancedScrollEffects {
         });
 
         counters.forEach(counter => observer.observe(counter));
+        
+        // Initialize skill progress bars
+        this.initSkillBars();
+    }
+    
+    initSkillBars() {
+        const skillBars = document.querySelectorAll('.skill-progress');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progress = entry.target.dataset.progress;
+                    setTimeout(() => {
+                        entry.target.style.width = progress + '%';
+                    }, 200);
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+        
+        skillBars.forEach(bar => observer.observe(bar));
     }
 
     initProgressBars() {

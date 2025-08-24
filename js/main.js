@@ -17,6 +17,7 @@ class SparkBubbleApp {
         this.bindEvents();
         this.handlePageLoad();
         this.initLazyLoading();
+        this.initFAQ();
     }
 
     bindEvents() {
@@ -213,6 +214,29 @@ class SparkBubbleApp {
         }
     }
 
+    initFAQ() {
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isExpanded = question.getAttribute('aria-expanded') === 'true';
+                
+                // Close all other FAQ items
+                faqQuestions.forEach(otherQuestion => {
+                    if (otherQuestion !== question) {
+                        otherQuestion.setAttribute('aria-expanded', 'false');
+                        otherQuestion.nextElementSibling.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current FAQ item
+                question.setAttribute('aria-expanded', !isExpanded);
+                answer.classList.toggle('active', !isExpanded);
+            });
+        });
+    }
+    
     // Utility method for debouncing
     debounce(func, wait) {
         let timeout;
